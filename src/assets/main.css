@@ -1,0 +1,102 @@
+/* =========================================
+   Базовые сбросы и настройки
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================================
+   Корневые переменные (легко кастомизировать)
+   ========================================= */
+:root {
+  /* Цвета */
+  --color-primary: #42b883; /* Vue green */
+  --color-primary-light: #42d392;
+  --color-text: #2c3e50;
+  --color-text-light: #666;
+  --color-bg: #ffffff;
+  --color-border: #e0e0e0;
+
+  /* Отступы и размеры */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 40px;
+
+  /* Радиусы и тени */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  /* Шрифты */
+  --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-size-base: 16px;
+  --line-height: 1.6;
+}
+
+/* =========================================
+   Базовые стили body
+   ========================================= */
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================================
+   Ссылки и интерактивные элементы
+   ========================================= */
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--color-primary-light);
+}
+
+/* =========================================
+   Утилиты (полезные мелочи)
+   ========================================= */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================
+   Адаптивность (базовая)
+   ========================================= */
+@media (min-width: 768px) {
+  :root {
+    --font-size-base: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
